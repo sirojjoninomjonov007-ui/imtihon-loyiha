@@ -20,6 +20,29 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background-color: var(--neutral); font-family: var(--font-sans); color: var(--secondary); overflow-x: hidden; }
 
+        /* SAYTNI TO'SIQ QATlAMI (INITIAL BLOCKER) */
+        #initial-blocker {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
         /* NAVIGATSIYA */
         nav {
             display: flex; justify-content: space-between; align-items: center;
@@ -27,8 +50,16 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
         .logo { font-family: var(--font-serif); font-size: 26px; color: var(--primary); text-decoration: none; text-transform: uppercase; }
-        .nav-links a { text-decoration: none; color: var(--secondary); margin: 0 15px; font-weight: 500; cursor: pointer; }
-        .nav-icons { display: flex; gap: 20px; cursor: pointer; position: relative; }
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--secondary); font-weight: 500; cursor: pointer; transition: 0.3s; }
+        
+        .login-nav-btn {
+            background: var(--primary); color: white !important;
+            padding: 8px 20px; border-radius: 20px; font-size: 14px;
+            border: none; cursor: pointer;
+        }
+
+        .nav-icons { display: flex; gap: 20px; cursor: pointer; position: relative; align-items: center; }
         #cart-count {
             background: #e74c3c; color: white; font-size: 10px; padding: 2px 6px;
             border-radius: 50%; position: absolute; top: -10px; right: -10px;
@@ -37,51 +68,51 @@
         /* HERO */
         .hero {
             height: 50vh; display: flex; align-items: center; justify-content: center; text-align: center;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1350&q=80');
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1350&q=80');
             background-size: cover; background-position: center; color: white;
         }
 
         /* MAHSULOTLAR GRID */
         .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
         .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-        .card { background: white; border-radius: 12px; overflow: hidden; padding-bottom: 20px; text-align: center; transition: 0.3s; }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card { background: white; border-radius: 12px; overflow: hidden; padding-bottom: 20px; text-align: center; transition: 0.3s; border: 1px solid #eee; }
         .card-img { height: 300px; background-size: cover; background-position: center; }
         .price { color: var(--primary); font-weight: bold; font-size: 1.2rem; display: block; margin: 10px 0; }
 
-        /* + - TUGMALARI USLUBU */
         .qty-control { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 10px; }
         .qty-btn { background: var(--primary); color: white; border: none; width: 30px; height: 30px; border-radius: 5px; cursor: pointer; }
-        .buy-now { background: var(--secondary); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 80%; }
+        .buy-now { background: var(--secondary); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 80%; transition: 0.3s; }
 
-        /* SAVAT SIDEBAR (MODERN DIZAYN) */
+        /* SIDEBAR & MODAL */
         .cart-sidebar {
             position: fixed; top: 0; right: -400px; width: 350px; height: 100%;
             background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 2000;
             transition: 0.4s; padding: 20px; display: flex; flex-direction: column;
         }
         .cart-sidebar.active { right: 0; }
-        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; }
-        .cart-items { flex: 1; overflow-y: auto; margin-top: 20px; }
-        .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 0.9rem; }
-        .cart-footer { border-top: 1px solid #eee; padding-top: 20px; }
-        .checkout-btn { background: var(--primary); color: white; width: 100%; border: none; padding: 15px; border-radius: 8px; cursor: pointer; font-size: 1rem; }
-
-        /* MODAL (BIZ HAQIMIZDA) */
-        .modal {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 3000;
-        }
-        .modal-content { background: white; padding: 40px; border-radius: 15px; max-width: 500px; text-align: center; }
+        
+        .login-input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        .auth-btn { background: var(--primary); color: white; width: 100%; padding: 12px; border: none; border-radius: 8px; cursor: pointer; margin-top: 15px; font-weight: 600; }
     </style>
 </head>
 <body>
+
+    <div id="initial-blocker">
+        <div class="login-card">
+            <h1 style="font-family: var(--font-serif); color: var(--primary); margin-bottom: 10px;">EMERALD</h1>
+            <p>Davom etish uchun tizimga kiring</p>
+            <input type="email" id="start-email" placeholder="Email (masalan: user@mail.com)" class="login-input">
+            <input type="password" id="start-pass" placeholder="Parol (kamida 4 ta belgi)" class="login-input">
+            <button class="auth-btn" onclick="handleInitialLogin()">Tizimga kirish</button>
+        </div>
+    </div>
 
     <nav>
         <a href="#" class="logo">Emerald</a>
         <div class="nav-links">
             <a href="#">Bosh sahifa</a>
-            <a onclick="toggleAbout()">Biz haqimizda</a>
+            <a onclick="alert('Emerald Bags — Premium sifatli sumkalar do\'koni.')">Biz haqimizda</a>
+            <button class="login-nav-btn" id="login-nav-text">Profil</button>
         </div>
         <div class="nav-icons" onclick="toggleCart()">
             <span>🛒 Savat</span>
@@ -94,33 +125,22 @@
     </header>
 
     <main class="container">
-        <div class="product-grid" id="product-list">
-            </div>
+        <div class="product-grid" id="product-list"></div>
     </main>
 
     <div class="cart-sidebar" id="cart-sidebar">
-        <div class="cart-header">
+        <div class="cart-header" style="display:flex; justify-content: space-between;">
             <h3>Savatingiz</h3>
-            <button onclick="toggleCart()" style="border:none; background:none; font-size:20px; cursor:pointer;">&times;</button>
+            <button onclick="toggleCart()" style="border:none; background:none; font-size:24px; cursor:pointer;">&times;</button>
         </div>
-        <div class="cart-items" id="cart-items">
-            </div>
-        <div class="cart-footer">
+        <div id="cart-items" style="flex:1; overflow-y:auto; margin-top:20px;"></div>
+        <div class="cart-footer" style="border-top:1px solid #eee; padding-top:20px;">
             <h4 id="total-price">Jami: 0 so'm</h4><br>
-            <button class="checkout-btn" onclick="checkout()">Sotib olish</button>
-        </div>
-    </div>
-
-    <div class="modal" id="about-modal" onclick="toggleAbout()">
-        <div class="modal-content">
-            <h2>Biz haqimizda</h2><br>
-            <p>Emerald Bags — 2026-yilda tashkil etilgan, yuqori sifatli sumkalar do'koni. Biz har bir mijoz uchun alohida yondashuv va zebolikni kafolatlaymiz.</p><br>
-            <button class="buy-now" onclick="toggleAbout()">Yopish</button>
+            <button class="auth-btn" style="margin:0" onclick="checkout()">Sotib olish</button>
         </div>
     </div>
 
     <script>
-        // 1. MAHSULOTLAR MA'LUMOTI
         const products = [
             { id: 1, name: "Heirloom Tote", price: 1450000, img: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=500" },
             { id: 2, name: "Classic Emerald", price: 980000, img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500" },
@@ -128,19 +148,62 @@
         ];
 
         let cart = JSON.parse(localStorage.getItem('emerald_cart')) || [];
-        let isLoggedIn = false; // Simulyatsiya uchun
+        let isLoggedIn = localStorage.getItem('emerald_logged_in') === 'true';
 
-        // 2. MAHSULOTLARNI CHIQARISH
+        // SAHIFA YUKLANGANDA LOGINNI TEKSHIRISH
+        window.onload = function() {
+            if (isLoggedIn) {
+                document.getElementById('initial-blocker').style.display = 'none';
+                updateLoginUI();
+            }
+            renderProducts();
+        };
+
+        // LOGIN FUNKSIYASI
+        function handleInitialLogin() {
+            const email = document.getElementById('start-email').value;
+            const pass = document.getElementById('start-pass').value;
+
+            if (email.includes('@') && pass.length >= 4) {
+                isLoggedIn = true;
+                localStorage.setItem('emerald_logged_in', 'true');
+                
+                // Animatsiya bilan yopish
+                const blocker = document.getElementById('initial-blocker');
+                blocker.style.opacity = '0';
+                setTimeout(() => {
+                    blocker.style.display = 'none';
+                }, 500);
+
+                updateLoginUI();
+            } else {
+                alert("Iltimos, to'g'ri email va kamida 4 xonali parol kiriting!");
+            }
+        }
+
+        function updateLoginUI() {
+            const btn = document.getElementById('login-nav-text');
+            if (isLoggedIn) {
+                btn.innerText = "Chiqish";
+                btn.onclick = function() {
+                    if(confirm("Tizimdan chiqmoqchimisiz?")) {
+                        localStorage.setItem('emerald_logged_in', 'false');
+                        location.reload();
+                    }
+                };
+            }
+        }
+
+        // SAVAT VA MAHSULOTLAR
         function renderProducts() {
             const list = document.getElementById('product-list');
             list.innerHTML = '';
-            
             products.forEach(p => {
                 const inCart = cart.find(item => item.id === p.id);
                 list.innerHTML += `
                     <div class="card">
                         <div class="card-img" style="background-image: url('${p.img}')"></div>
-                        <h3>${p.name}</h3>
+                        <h3 style="margin-top:15px">${p.name}</h3>
                         <span class="price">${p.price.toLocaleString()} so'm</span>
                         ${inCart ? `
                             <div class="qty-control">
@@ -157,7 +220,6 @@
             updateCartUI();
         }
 
-        // 3. SAVAT FUNKSIYALARI
         function addToCart(id) {
             const product = products.find(p => p.id === id);
             cart.push({ ...product, qty: 1 });
@@ -168,9 +230,7 @@
             const item = cart.find(p => p.id === id);
             if (item) {
                 item.qty += change;
-                if (item.qty <= 0) {
-                    cart = cart.filter(p => p.id !== id);
-                }
+                if (item.qty <= 0) cart = cart.filter(p => p.id !== id);
             }
             saveCart();
         }
@@ -186,16 +246,12 @@
             const totalEl = document.getElementById('total-price');
             cartList.innerHTML = '';
             let total = 0;
-
             cart.forEach(item => {
                 total += item.price * item.qty;
                 cartList.innerHTML += `
-                    <div class="cart-item">
-                        <div>
-                            <b>${item.name}</b><br>
-                            ${item.qty} x ${item.price.toLocaleString()}
-                        </div>
-                        <button onclick="updateQty(${item.id}, -100)" style="color:red; border:none; background:none; cursor:pointer;">O'chirish</button>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px; border-bottom:1px solid #eee; padding-bottom:5px;">
+                        <span>${item.name} (${item.qty}x)</span>
+                        <span>${(item.price * item.qty).toLocaleString()} so'm</span>
                     </div>
                 `;
             });
@@ -203,32 +259,25 @@
         }
 
         function updateCartUI() {
-            document.getElementById('cart-count').innerText = cart.reduce((a, b) => a + b.qty, 0);
+            const count = cart.reduce((a, b) => a + b.qty, 0);
+            document.getElementById('cart-count').innerText = count;
         }
 
-        // 4. INTERFEYS BOSHQARUVI
         function toggleCart() {
             document.getElementById('cart-sidebar').classList.toggle('active');
             renderCart();
         }
 
-        function toggleAbout() {
-            const modal = document.getElementById('about-modal');
-            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
-        }
-
         function checkout() {
-            if (!isLoggedIn) {
-                alert("Xatolik: Sotib olish uchun avval profilga kiring!");
+            if (cart.length === 0) {
+                alert("Savatingiz bo'sh!");
             } else {
-                alert("Buyurtmangiz qabul qilindi!");
+                alert("Rahmat! Buyurtmangiz qabul qilindi.");
                 cart = [];
                 saveCart();
+                toggleCart();
             }
         }
-
-        // Start
-        renderProducts();
     </script>
 </body>
 </html>
